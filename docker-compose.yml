@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  naukri-backend:
+    build:
+      context: ./backend
+      dockerfile: app/Dockerfile
+    container_name: naukri-backend
+    ports:
+      - "8000:8080"
+    volumes:
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+    networks:
+      - naukri-network
+
+networks:
+  naukri-network:
+    driver: bridge
